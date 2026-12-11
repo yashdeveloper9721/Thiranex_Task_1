@@ -491,3 +491,294 @@ footer p {
     object-fit: cover;
     border: 2px solid #2563eb;
 }
+
+/* =====================================
+   TASK 2 - ADVANCED CSS3 UPGRADE
+===================================== */
+
+/* 1. CSS VARIABLES */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --bg: #f4f7fc;
+    --surface: #ffffff;
+    --text: #172b4d;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+    --radius: 14px;
+    --transition: all 0.3s ease;
+}
+
+/* 2. DARK THEME */
+
+body.dark-theme {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --border: #334155;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: var(--transition);
+}
+
+header,
+section,
+.info-card {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+section h2,
+.info-card h3,
+.project-card h2,
+.logo {
+    color: var(--text);
+}
+
+section p,
+.hero-description {
+    color: var(--muted);
+}
+
+/* 3. ADVANCED NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+}
+
+.top-header {
+    padding: 12px 0;
+}
+
+nav a {
+    border-radius: 30px;
+    transition: var(--transition);
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+}
+
+/* 4. HERO ANIMATION */
+
+.hero-content {
+    animation: slideInLeft 0.8s ease;
+}
+
+.hero-image {
+    animation: slideInRight 0.8s ease;
+}
+
+.profile-photo {
+    border-radius: 22px;
+    transition: var(--transition);
+}
+
+.profile-photo:hover {
+    transform: scale(1.04) rotate(1deg);
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.2);
+}
+
+/* 5. CSS GRID */
+
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.skill-list span {
+    text-align: center;
+    transition: var(--transition);
+}
+
+.skill-list span:hover {
+    transform: translateY(-5px);
+    background: var(--primary);
+    color: white;
+}
+
+/* Project Cards Grid */
+
+.project-card {
+    transition: var(--transition);
+    border-radius: var(--radius);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+/* 6. MODERN CARDS */
+
+.info-card,
+article,
+section {
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+/* 7. MODERN BUTTONS */
+
+.btn-primary,
+.btn-secondary,
+button {
+    border-radius: 30px;
+    transition: var(--transition);
+}
+
+.btn-primary:hover,
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+}
+
+/* 8. FORM DESIGN */
+
+input,
+textarea {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+/* 9. ANIMATIONS */
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 10. RESPONSIVE TABLET */
+
+@media (max-width: 768px) {
+    .top-header {
+        gap: 12px;
+    }
+
+    .hero {
+        gap: 25px;
+    }
+
+    .skill-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        border-radius: 12px;
+    }
+}
+
+/* 11. RESPONSIVE MOBILE */
+
+@media (max-width: 480px) {
+    .container,
+    main {
+        width: 94%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+
+    .profile-photo {
+        width: 190px;
+        height: 220px;
+    }
+
+    .skill-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+        max-width: 230px;
+        text-align: center;
+    }
+}
+
+/* 12. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* DARK MODE TOGGLE BUTTON */
+
+.theme-toggle {
+    padding: 9px 16px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
