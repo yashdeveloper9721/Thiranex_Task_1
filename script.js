@@ -1,20 +1,37 @@
 const themeToggle = document.getElementById("themeToggle");
 
-themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("dark-theme");
+// Apply saved theme
+function applyTheme() {
+    const savedTheme = localStorage.getItem("theme") || "light";
 
-    if (document.body.classList.contains("dark-theme")) {
-        themeToggle.textContent = "☀️ Light Mode";
-        localStorage.setItem("theme", "dark");
-    } else {
-        themeToggle.textContent = "🌙 Dark Mode";
-        localStorage.setItem("theme", "light");
+    document.body.classList.toggle(
+        "dark-theme",
+        savedTheme === "dark"
+    );
+
+    if (themeToggle) {
+        themeToggle.textContent =
+            savedTheme === "dark"
+                ? "☀️ Light Mode"
+                : "🌙 Dark Mode";
     }
-});
-
-const savedTheme = localStorage.getItem("theme");
-
-if (savedTheme === "dark") {
-    document.body.classList.add("dark-theme");
-    themeToggle.textContent = "☀️ Light Mode";
 }
+
+// Toggle theme
+if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+        const isDark =
+            document.body.classList.toggle("dark-theme");
+
+        localStorage.setItem(
+            "theme",
+            isDark ? "dark" : "light"
+        );
+
+        themeToggle.textContent =
+            isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+}
+
+// Run on every page
+applyTheme();
