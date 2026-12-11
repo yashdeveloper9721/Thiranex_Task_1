@@ -878,3 +878,43 @@ body.dark-theme .about-photo {
 .certificate-card a:hover {
     background: #0056b3;
 }
+/* Weather Dashboard Project Card */
+
+.project-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-card h3 {
+    color: #222;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.project-card a {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 10px 16px;
+    margin: 5px;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.project-card a:hover {
+    background: #0056b3;
+}
